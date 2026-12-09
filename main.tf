@@ -51,5 +51,14 @@ resource "aws_verifiedaccess_trust_provider" "verifiedaccess_trust_providers" {
       kms_key_arn                  = sse_specification.value.kms_key_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
